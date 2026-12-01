@@ -6,8 +6,8 @@ namespace Application.Interfaces;
 
 public interface IRoomService
 {
-    Task<PagedResponse<bool>> AddRoomAsync(CreateRoomDto dto);
-    Task<PagedResponse<bool>> UpdateRoomAsync(int id, UpdateRoomDto dto);
-    Task<PagedResponse<bool>> DeactivateRoomAsync(int id);
-    Task<PagedResponse<List<RoomDto>>> GetRoomsAsync(RoomFilter filter);
+    Task<ApiResponse<bool>> AddRoomAsync(CreateRoomDto dto);
+    Task<ApiResponse<bool>> UpdateRoomAsync(int id, UpdateRoomDto dto);
+    Task<ApiResponse<bool>> DeactivateRoomAsync(int id);
+    Task<PagedResponse<RoomDto>> GetRoomsAsync(RoomFilter filter);
 }
