@@ -11,13 +11,13 @@ using System.Text;
 using Infrastructure.Services;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
-
+using Microsoft.OpenApi;
+using Microsoft.AspNetCore.Authorization;
+using Swashbuckle.AspNetCore.SwaggerGen;
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddControllers();
-builder.Services.AddSwaggerGen();
-
 
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection")));
@@ -47,16 +47,21 @@ builder.Services
         };
     });
 
+builder.Services.AddSwaggerGen(options =>
+{
+    options.AddSecurityDefinition("Bearer", new OpenApiSecurityScheme
+    {
+        Type = SecuritySchemeType.Http,
+        Scheme = "bearer",
+        BearerFormat = "JWT",
+        Description = "Paste the JWT token (the word Bearer is added automatically)"
+    });
+
+    options.OperationFilter<AuthorizeOperationFilter>();
+});
+
 builder.Services.AddAuthorization();
 
-// Log.Logger = new LoggerConfiguration()
-//     .MinimumLevel.Information()
-//     .MinimumLevel.Override("Microsoft", LogEventLevel.Warning)
-//     .Enrich.FromLogContext()
-//     .WriteTo.File("logs/Clinic.log", rollingInterval: RollingInterval.Day)
-//     .CreateLogger();
-
-// builder.Host.UseSerilog();
 
 var app = builder.Build();
 
@@ -71,3 +76,22 @@ app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers();
 app.Run();
+
+
+public class AuthorizeOperationFilter : IOperationFilter
+{
+    public void Apply(OpenApiOperation operation, OperationFilterContext context)
+    {
+        var meta = context.ApiDescription.ActionDescriptor.EndpointMetadata;
+
+        if (!meta.OfType<AuthorizeAttribute>().Any() ||
+            meta.OfType<AllowAnonymousAttribute>().Any())
+            return;
+
+        operation.Security ??= [];
+        operation.Security.Add(new OpenApiSecurityRequirement
+        {
+            [new OpenApiSecuritySchemeReference("Bearer", context.Document)] = []
+        });
+    }
+}

@@ -6,7 +6,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Authorization;
 namespace WebAPI.Controllers;
 
-[Authorize]                                
+[Authorize]
 [ApiController]
 [Route("doctors")]
 public class DoctorController(
@@ -29,7 +29,8 @@ public class DoctorController(
         _logger.LogInformation("PUT doctors/{id} {date}", id, DateTime.Now);
         return await service.UpdateDoctorAsync(id, dto);
     }
-
+    
+    [Authorize(Roles = "Admin")]
     [HttpPatch("{id:int}/deactivate")]
     public async Task<ApiResponse<bool>> DeactivateDoctor(int id)
     {

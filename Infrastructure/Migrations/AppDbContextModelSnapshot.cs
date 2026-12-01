@@ -36,6 +36,13 @@ namespace Infrastructure.Migrations
                         .HasColumnType("text")
                         .HasColumnName("passwordhash");
 
+                    b.Property<string>("Role")
+                        .IsRequired()
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("text")
+                        .HasDefaultValue("User")
+                        .HasColumnName("role");
+
                     b.Property<string>("Username")
                         .IsRequired()
                         .HasColumnType("text")

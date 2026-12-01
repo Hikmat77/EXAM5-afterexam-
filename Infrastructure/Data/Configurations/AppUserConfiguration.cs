@@ -14,6 +14,7 @@ public class AppUserConfiguration : IEntityTypeConfiguration<AppUser>
         builder.Property(x => x.Id).HasColumnName("id");
         builder.Property(x => x.Username).HasColumnName("username").IsRequired();
         builder.Property(x => x.PasswordHash).HasColumnName("passwordhash").IsRequired();
+        builder.Property(x => x.Role).HasColumnName("role").IsRequired().HasDefaultValue("User");   
 
         builder.HasIndex(x => x.Username).IsUnique();
     }
