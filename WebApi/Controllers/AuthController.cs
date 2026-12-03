@@ -1,40 +1,54 @@
-using Application.DTOs;
 using Application.DTOs.auth;
 using Domain.Models;
-using Infrastructure.Data;
 using Infrastructure.Services;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.EntityFrameworkCore;
 
 namespace WebAPI.Controllers;
 
 [ApiController]
 [Route("auth")]
-public class AuthController(AppDbContext db, TokenService tokenService) : ControllerBase
+public class AuthController(
+    UserManager<AppUser> userManager,
+    SignInManager<AppUser> signInManager,
+    TokenService tokenService) : ControllerBase
 {
-    private readonly AppDbContext _db = db;
+    private readonly UserManager<AppUser> _userManager = userManager;
+    private readonly SignInManager<AppUser> _signInManager = signInManager;
     private readonly TokenService _tokenService = tokenService;
-    private readonly PasswordHasher<AppUser> _hasher = new();
 
     // POST /auth/register
     [HttpPost("register")]
-    public async Task<IActionResult> Register(AuthRequest request)
+    public async Task<IActionResult> Register(RegisterRequest request)
     {
         if (string.IsNullOrWhiteSpace(request.Username) ||
             string.IsNullOrWhiteSpace(request.Password))
             return BadRequest(new { message = "Username and Password are required" });
 
-        var exists = await _db.AppUsers.AnyAsync(u => u.Username == request.Username);
-        if (exists)
-            return Conflict(new { message = "User already exists" });
+        var user = new AppUser
+        {
+            UserName = request.Username,
+            FullName = request.FullName
+        };
+        var result = await _userManager.CreateAsync(user, request.Password);
+        if (!result.Succeeded)
+        {
+            if (result.Errors.Any(error => error.Code == "DuplicateUserName"))
+                return Conflict(new { message = "User already exists" });
 
-        var user = new AppUser { Username = request.Username };
-        user.PasswordHash = _hasher.HashPassword(user, request.Password);
+            return BadRequest(new
+            {
+                errors = result.Errors.Select(error => error.Description)
+            });
+        }
 
-        _db.AppUsers.Add(user);
-        await _db.SaveChangesAsync();
+        var roleResult = await _userManager.AddToRoleAsync(user, "User");
+        if (!roleResult.Succeeded)
+        {
+            var errors = string.Join(", ", roleResult.Errors.Select(error => error.Description));
+            throw new InvalidOperationException($"Could not assign the default user role: {errors}");
+        }
 
         return Ok(new { message = "Registered successfully" });
     }
@@ -47,15 +61,20 @@ public class AuthController(AppDbContext db, TokenService tokenService) : Contro
             string.IsNullOrWhiteSpace(request.Password))
             return BadRequest(new { message = "Username and Password are required" });
 
-        var user = await _db.AppUsers.FirstOrDefaultAsync(u => u.Username == request.Username);
+        var user = await _userManager.FindByNameAsync(request.Username);
         if (user is null)
             return Unauthorized(new { message = "Wrong username or password" });
 
-        var result = _hasher.VerifyHashedPassword(user, user.PasswordHash, request.Password);
-        if (result == PasswordVerificationResult.Failed)
+        var result = await _signInManager.CheckPasswordSignInAsync(
+            user, request.Password, lockoutOnFailure: true);
+        if (result.IsLockedOut)
+            return StatusCode(423, new { message = "Account is locked. Try again later." });
+
+        if (!result.Succeeded)
             return Unauthorized(new { message = "Wrong username or password" });
 
-        var token = _tokenService.CreateToken(user);
+        var roles = await _userManager.GetRolesAsync(user);
+        var token = _tokenService.CreateToken(user, roles);
         return Ok(new AuthResponse() { Token = token });
     }
 

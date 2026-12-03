@@ -11,21 +11,19 @@ public class TokenService(IConfiguration config)
 {
     private readonly IConfiguration _config = config;
 
-    public string CreateToken(AppUser user)
+    public string CreateToken(AppUser user, IList<string> roles)
     {
-        // 1. Claims: маълумот дар дохили токен
-        var claims = new[]
+        var claims = new List<Claim>
         {
-            new Claim(ClaimTypes.NameIdentifier, user.Id.ToString()),
-            new Claim(ClaimTypes.Name, user.Username),
-            new Claim(ClaimTypes.Role, user.Role)
+            new(ClaimTypes.NameIdentifier, user.Id),
+            new(ClaimTypes.Name, user.UserName ?? string.Empty)
         };
+        foreach (var role in roles)
+            claims.Add(new Claim(ClaimTypes.Role, role));
 
-        // 2. Калид ва алгоритми имзо
         var key = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_config["Jwt:Key"]!));
         var credentials = new SigningCredentials(key, SecurityAlgorithms.HmacSha256);
 
-        // 3. Худи токен
         var token = new JwtSecurityToken(
             issuer: _config["Jwt:Issuer"],
             audience: _config["Jwt:Audience"],
@@ -33,7 +31,6 @@ public class TokenService(IConfiguration config)
             expires: DateTime.UtcNow.AddMinutes(int.Parse(_config["Jwt:ExpireMinutes"]!)),
             signingCredentials: credentials);
 
-        // 4. Табдил ба сатр: eyJ...
         return new JwtSecurityTokenHandler().WriteToken(token);
     }
 }

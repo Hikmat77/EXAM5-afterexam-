@@ -13,11 +13,15 @@ public class PatientService(IPatientRepository patientRepository) : IPatientServ
     private IPatientRepository repository = patientRepository;
     public async Task<ApiResponse<bool>> AddPatientAsync(CreatePatientDto dto)
     {
+        if (dto.BirthDate is not DateTime birthDate)
+            return ApiResponse<bool>.FailureResponse(
+                HttpStatusCode.BadRequest, "Birth date is required.");
+
         var patient = new Patient()
         {
             Fullname = dto.Fullname,
             Phone = dto.Phone,
-            BirthDate = (DateTime)dto.BirthDate
+            BirthDate = birthDate
         };
         var res = await repository.AddPatientAsync(patient);
         return res==true
@@ -72,12 +76,16 @@ public class PatientService(IPatientRepository patientRepository) : IPatientServ
 
     public async Task<ApiResponse<bool>> UpdatePatientAsync(int id, UpdatePatientDto dto)
     {
+        if (dto.BirthDate is not DateTime birthDate)
+            return ApiResponse<bool>.FailureResponse(
+                HttpStatusCode.BadRequest, "Birth date is required.");
+
         var patient = new Patient()
         {
             Id = id,
             Fullname = dto.Fullname,
             Phone = dto.Phone,
-            BirthDate = (DateTime)dto.BirthDate,
+            BirthDate = birthDate,
             IsActive = dto.IsActive
         };
         var res = await repository.UpdatePatientAsync(patient);
