@@ -1,6 +1,32 @@
 @WebApi_HostAddress = http://localhost:5170
+@userId = replace-with-user-id
+@resetToken = replace-with-reset-token
 
-GET {{WebApi_HostAddress}}/weatherforecast/
-Accept: application/json
+### Register a user
+POST {{WebApi_HostAddress}}/auth/register
+Content-Type: application/json
 
-###
+{
+  "username": "clinic.user",
+  "email": "clinic.user@example.com",
+  "password": "ClinicUser@12345",
+  "fullName": "Clinic User"
+}
+
+### Request a password reset email
+POST {{WebApi_HostAddress}}/auth/forgot-password
+Content-Type: application/json
+
+{
+  "email": "clinic.user@example.com"
+}
+
+### Reset the password (URL-decode the token copied from the reset link)
+POST {{WebApi_HostAddress}}/auth/reset-password
+Content-Type: application/json
+
+{
+  "userId": "{{userId}}",
+  "token": "{{resetToken}}",
+  "newPassword": "NewClinicUser@12345"
+}

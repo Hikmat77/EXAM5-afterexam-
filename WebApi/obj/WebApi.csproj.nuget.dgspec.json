@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\firuz\\OneDrive\\Desktop\\ClinicQueue\\WebApi\\WebApi.csproj": {}
+    "C:\\Users\\firuz\\OneDrive\\Desktop\\Projects\\ClinicQueue\\WebApi\\WebApi.csproj": {}
   },
   "projects": {
-    "C:\\Users\\firuz\\OneDrive\\Desktop\\ClinicQueue\\Application\\Application.csproj": {
+    "C:\\Users\\firuz\\OneDrive\\Desktop\\Projects\\ClinicQueue\\Application\\Application.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\firuz\\OneDrive\\Desktop\\ClinicQueue\\Application\\Application.csproj",
+        "projectUniqueName": "C:\\Users\\firuz\\OneDrive\\Desktop\\Projects\\ClinicQueue\\Application\\Application.csproj",
         "projectName": "Application",
-        "projectPath": "C:\\Users\\firuz\\OneDrive\\Desktop\\ClinicQueue\\Application\\Application.csproj",
+        "projectPath": "C:\\Users\\firuz\\OneDrive\\Desktop\\Projects\\ClinicQueue\\Application\\Application.csproj",
         "packagesPath": "C:\\Users\\firuz\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\firuz\\OneDrive\\Desktop\\ClinicQueue\\Application\\obj\\",
+        "outputPath": "C:\\Users\\firuz\\OneDrive\\Desktop\\Projects\\ClinicQueue\\Application\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\firuz\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -27,11 +27,11 @@
             "framework": "net10.0",
             "targetAlias": "net10.0",
             "projectReferences": {
-              "C:\\Users\\firuz\\OneDrive\\Desktop\\ClinicQueue\\Domain\\Domain.csproj": {
-                "projectPath": "C:\\Users\\firuz\\OneDrive\\Desktop\\ClinicQueue\\Domain\\Domain.csproj"
+              "C:\\Users\\firuz\\OneDrive\\Desktop\\Projects\\ClinicQueue\\Domain\\Domain.csproj": {
+                "projectPath": "C:\\Users\\firuz\\OneDrive\\Desktop\\Projects\\ClinicQueue\\Domain\\Domain.csproj"
               },
-              "C:\\Users\\firuz\\OneDrive\\Desktop\\ClinicQueue\\Infrastructure\\Infrastructure.csproj": {
-                "projectPath": "C:\\Users\\firuz\\OneDrive\\Desktop\\ClinicQueue\\Infrastructure\\Infrastructure.csproj"
+              "C:\\Users\\firuz\\OneDrive\\Desktop\\Projects\\ClinicQueue\\Infrastructure\\Infrastructure.csproj": {
+                "projectPath": "C:\\Users\\firuz\\OneDrive\\Desktop\\Projects\\ClinicQueue\\Infrastructure\\Infrastructure.csproj"
               }
             }
           }
@@ -46,7 +46,7 @@
           "auditLevel": "low",
           "auditMode": "all"
         },
-        "SdkAnalysisLevel": "10.0.300"
+        "SdkAnalysisLevel": "10.0.400"
       },
       "frameworks": {
         "net10.0": {
@@ -68,7 +68,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.302/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.404/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.CSharp": "(,4.7.32767]",
             "Microsoft.VisualBasic": "(,10.4.32767]",
@@ -346,14 +346,14 @@
         }
       }
     },
-    "C:\\Users\\firuz\\OneDrive\\Desktop\\ClinicQueue\\Domain\\Domain.csproj": {
+    "C:\\Users\\firuz\\OneDrive\\Desktop\\Projects\\ClinicQueue\\Domain\\Domain.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\firuz\\OneDrive\\Desktop\\ClinicQueue\\Domain\\Domain.csproj",
+        "projectUniqueName": "C:\\Users\\firuz\\OneDrive\\Desktop\\Projects\\ClinicQueue\\Domain\\Domain.csproj",
         "projectName": "Domain",
-        "projectPath": "C:\\Users\\firuz\\OneDrive\\Desktop\\ClinicQueue\\Domain\\Domain.csproj",
+        "projectPath": "C:\\Users\\firuz\\OneDrive\\Desktop\\Projects\\ClinicQueue\\Domain\\Domain.csproj",
         "packagesPath": "C:\\Users\\firuz\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\firuz\\OneDrive\\Desktop\\ClinicQueue\\Domain\\obj\\",
+        "outputPath": "C:\\Users\\firuz\\OneDrive\\Desktop\\Projects\\ClinicQueue\\Domain\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\firuz\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -381,12 +381,18 @@
           "auditLevel": "low",
           "auditMode": "all"
         },
-        "SdkAnalysisLevel": "10.0.300"
+        "SdkAnalysisLevel": "10.0.400"
       },
       "frameworks": {
         "net10.0": {
           "framework": "net10.0",
           "targetAlias": "net10.0",
+          "dependencies": {
+            "Microsoft.Extensions.Identity.Stores": {
+              "target": "Package",
+              "version": "[10.*, )"
+            }
+          },
           "imports": [
             "net461",
             "net462",
@@ -403,7 +409,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.302/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.404/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.CSharp": "(,4.7.32767]",
             "Microsoft.VisualBasic": "(,10.4.32767]",
@@ -681,14 +687,14 @@
         }
       }
     },
-    "C:\\Users\\firuz\\OneDrive\\Desktop\\ClinicQueue\\Infrastructure\\Infrastructure.csproj": {
+    "C:\\Users\\firuz\\OneDrive\\Desktop\\Projects\\ClinicQueue\\Infrastructure\\Infrastructure.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\firuz\\OneDrive\\Desktop\\ClinicQueue\\Infrastructure\\Infrastructure.csproj",
+        "projectUniqueName": "C:\\Users\\firuz\\OneDrive\\Desktop\\Projects\\ClinicQueue\\Infrastructure\\Infrastructure.csproj",
         "projectName": "Infrastructure",
-        "projectPath": "C:\\Users\\firuz\\OneDrive\\Desktop\\ClinicQueue\\Infrastructure\\Infrastructure.csproj",
+        "projectPath": "C:\\Users\\firuz\\OneDrive\\Desktop\\Projects\\ClinicQueue\\Infrastructure\\Infrastructure.csproj",
         "packagesPath": "C:\\Users\\firuz\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\firuz\\OneDrive\\Desktop\\ClinicQueue\\Infrastructure\\obj\\",
+        "outputPath": "C:\\Users\\firuz\\OneDrive\\Desktop\\Projects\\ClinicQueue\\Infrastructure\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\firuz\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -704,8 +710,8 @@
             "framework": "net10.0",
             "targetAlias": "net10.0",
             "projectReferences": {
-              "C:\\Users\\firuz\\OneDrive\\Desktop\\ClinicQueue\\Domain\\Domain.csproj": {
-                "projectPath": "C:\\Users\\firuz\\OneDrive\\Desktop\\ClinicQueue\\Domain\\Domain.csproj"
+              "C:\\Users\\firuz\\OneDrive\\Desktop\\Projects\\ClinicQueue\\Domain\\Domain.csproj": {
+                "projectPath": "C:\\Users\\firuz\\OneDrive\\Desktop\\Projects\\ClinicQueue\\Domain\\Domain.csproj"
               }
             }
           }
@@ -720,7 +726,7 @@
           "auditLevel": "low",
           "auditMode": "all"
         },
-        "SdkAnalysisLevel": "10.0.300"
+        "SdkAnalysisLevel": "10.0.400"
       },
       "frameworks": {
         "net10.0": {
@@ -728,6 +734,10 @@
           "targetAlias": "net10.0",
           "dependencies": {
             "Microsoft.AspNetCore.Authentication.JwtBearer": {
+              "target": "Package",
+              "version": "[10.*, )"
+            },
+            "Microsoft.AspNetCore.Identity.EntityFrameworkCore": {
               "target": "Package",
               "version": "[10.*, )"
             },
@@ -766,7 +776,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.302/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.404/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.CSharp": "(,4.7.32767]",
             "Microsoft.VisualBasic": "(,10.4.32767]",
@@ -1044,14 +1054,14 @@
         }
       }
     },
-    "C:\\Users\\firuz\\OneDrive\\Desktop\\ClinicQueue\\WebApi\\WebApi.csproj": {
+    "C:\\Users\\firuz\\OneDrive\\Desktop\\Projects\\ClinicQueue\\WebApi\\WebApi.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\firuz\\OneDrive\\Desktop\\ClinicQueue\\WebApi\\WebApi.csproj",
+        "projectUniqueName": "C:\\Users\\firuz\\OneDrive\\Desktop\\Projects\\ClinicQueue\\WebApi\\WebApi.csproj",
         "projectName": "WebApi",
-        "projectPath": "C:\\Users\\firuz\\OneDrive\\Desktop\\ClinicQueue\\WebApi\\WebApi.csproj",
+        "projectPath": "C:\\Users\\firuz\\OneDrive\\Desktop\\Projects\\ClinicQueue\\WebApi\\WebApi.csproj",
         "packagesPath": "C:\\Users\\firuz\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\firuz\\OneDrive\\Desktop\\ClinicQueue\\WebApi\\obj\\",
+        "outputPath": "C:\\Users\\firuz\\OneDrive\\Desktop\\Projects\\ClinicQueue\\WebApi\\obj\\",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "C:\\Users\\firuz\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -1067,14 +1077,14 @@
             "framework": "net10.0",
             "targetAlias": "net10.0",
             "projectReferences": {
-              "C:\\Users\\firuz\\OneDrive\\Desktop\\ClinicQueue\\Application\\Application.csproj": {
-                "projectPath": "C:\\Users\\firuz\\OneDrive\\Desktop\\ClinicQueue\\Application\\Application.csproj"
+              "C:\\Users\\firuz\\OneDrive\\Desktop\\Projects\\ClinicQueue\\Application\\Application.csproj": {
+                "projectPath": "C:\\Users\\firuz\\OneDrive\\Desktop\\Projects\\ClinicQueue\\Application\\Application.csproj"
               },
-              "C:\\Users\\firuz\\OneDrive\\Desktop\\ClinicQueue\\Domain\\Domain.csproj": {
-                "projectPath": "C:\\Users\\firuz\\OneDrive\\Desktop\\ClinicQueue\\Domain\\Domain.csproj"
+              "C:\\Users\\firuz\\OneDrive\\Desktop\\Projects\\ClinicQueue\\Domain\\Domain.csproj": {
+                "projectPath": "C:\\Users\\firuz\\OneDrive\\Desktop\\Projects\\ClinicQueue\\Domain\\Domain.csproj"
               },
-              "C:\\Users\\firuz\\OneDrive\\Desktop\\ClinicQueue\\Infrastructure\\Infrastructure.csproj": {
-                "projectPath": "C:\\Users\\firuz\\OneDrive\\Desktop\\ClinicQueue\\Infrastructure\\Infrastructure.csproj"
+              "C:\\Users\\firuz\\OneDrive\\Desktop\\Projects\\ClinicQueue\\Infrastructure\\Infrastructure.csproj": {
+                "projectPath": "C:\\Users\\firuz\\OneDrive\\Desktop\\Projects\\ClinicQueue\\Infrastructure\\Infrastructure.csproj"
               }
             }
           }
@@ -1089,13 +1099,17 @@
           "auditLevel": "low",
           "auditMode": "all"
         },
-        "SdkAnalysisLevel": "10.0.300"
+        "SdkAnalysisLevel": "10.0.400"
       },
       "frameworks": {
         "net10.0": {
           "framework": "net10.0",
           "targetAlias": "net10.0",
           "dependencies": {
+            "MailKit": {
+              "target": "Package",
+              "version": "[5.0.0, )"
+            },
             "Microsoft.AspNetCore.OpenApi": {
               "target": "Package",
               "version": "[10.0.10, )"
@@ -1138,7 +1152,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.302/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.404/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.AspNetCore": "(,10.0.32767]",
             "Microsoft.AspNetCore.Antiforgery": "(,10.0.32767]",

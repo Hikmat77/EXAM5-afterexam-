@@ -1,4 +1,6 @@
+using System.Net;
 using Application.DTOs.auth;
+using Application.Interfaces;
 using Domain.Models;
 using Infrastructure.Services;
 using Microsoft.AspNetCore.Authorization;
@@ -12,29 +14,30 @@ namespace WebAPI.Controllers;
 public class AuthController(
     UserManager<AppUser> userManager,
     SignInManager<AppUser> signInManager,
-    TokenService tokenService) : ControllerBase
+    TokenService tokenService,
+    IEmailSender emailSender,
+    IConfiguration configuration) : ControllerBase
 {
     private readonly UserManager<AppUser> _userManager = userManager;
     private readonly SignInManager<AppUser> _signInManager = signInManager;
     private readonly TokenService _tokenService = tokenService;
+    private readonly IEmailSender _emailSender = emailSender;
+    private readonly IConfiguration _configuration = configuration;
 
     // POST /auth/register
     [HttpPost("register")]
     public async Task<IActionResult> Register(RegisterRequest request)
     {
-        if (string.IsNullOrWhiteSpace(request.Username) ||
-            string.IsNullOrWhiteSpace(request.Password))
-            return BadRequest(new { message = "Username and Password are required" });
-
         var user = new AppUser
         {
-            UserName = request.Username,
+            UserName = request.Username.Trim(),
+            Email = request.Email.Trim(),
             FullName = request.FullName
         };
         var result = await _userManager.CreateAsync(user, request.Password);
         if (!result.Succeeded)
         {
-            if (result.Errors.Any(error => error.Code == "DuplicateUserName"))
+            if (result.Errors.Any(error => error.Code is "DuplicateUserName" or "DuplicateEmail"))
                 return Conflict(new { message = "User already exists" });
 
             return BadRequest(new
@@ -50,7 +53,11 @@ public class AuthController(
             throw new InvalidOperationException($"Could not assign the default user role: {errors}");
         }
 
-        return Ok(new { message = "Registered successfully" });
+        return StatusCode(StatusCodes.Status201Created, new
+        {
+            message = "Registered successfully",
+            role = "User"
+        });
     }
 
     // POST /auth/login
@@ -84,5 +91,47 @@ public class AuthController(
     public IActionResult Logout()
     {
         return Ok(new { message = "Logged out. Delete the token on the client." });
+    }
+
+    // POST /auth/forgot-password
+    [HttpPost("forgot-password")]
+    public async Task<IActionResult> ForgotPassword(ForgotPasswordRequest request)
+    {
+        const string sameResponse = "If that email exists, a reset link has been sent.";
+
+        var user = await _userManager.FindByEmailAsync(request.Email.Trim());
+        if (user is null)
+            return Ok(new { message = sameResponse });
+
+        var token = await _userManager.GeneratePasswordResetTokenAsync(user);
+        var encoded = WebUtility.UrlEncode(token);
+        var frontendBaseUrl = _configuration["Frontend:BaseUrl"];
+        var resetLink = $"{frontendBaseUrl}/reset-password?userId={user.Id}&token={encoded}";
+
+        await _emailSender.SendEmailAsync(
+            user.Email!,
+            "Reset your password",
+            $"Click here to reset your password: <a href=\"{resetLink}\">{resetLink}</a>");
+
+        return Ok(new { message = sameResponse });
+    }
+
+    // POST /auth/reset-password
+    [HttpPost("reset-password")]
+    public async Task<IActionResult> ResetPassword(ResetPasswordRequest request)
+    {
+        var user = await _userManager.FindByIdAsync(request.UserId);
+        if (user is null)
+            return BadRequest(new { message = "Invalid request." });
+
+        var result = await _userManager.ResetPasswordAsync(
+            user, request.Token, request.NewPassword);
+        if (!result.Succeeded)
+            return BadRequest(new
+            {
+                errors = result.Errors.Select(error => error.Description)
+            });
+
+        return Ok(new { message = "Password has been reset successfully." });
     }
 }
