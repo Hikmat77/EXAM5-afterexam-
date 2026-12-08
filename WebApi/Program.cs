@@ -17,6 +17,8 @@ using Microsoft.OpenApi;
 using Microsoft.AspNetCore.Authorization;
 using Swashbuckle.AspNetCore.SwaggerGen;
 using WebAPI.Services;
+using Quartz;
+using WebApi.Jobs;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -80,6 +82,36 @@ builder.Services.AddSwaggerGen(options =>
 
 builder.Services.AddAuthorization();
 
+var tajikTime = TimeZoneInfo.FindSystemTimeZoneById("Asia/Dushanbe");
+
+builder.Services.AddQuartz(q =>
+{
+    var jobKey = new JobKey(nameof(ReminderEmailJob));
+
+    q.AddJob<ReminderEmailJob>(opts => opts.WithIdentity(jobKey));
+
+    // Trigger 1: ҳар рӯз соати 15:30
+    q.AddTrigger(opts => opts
+        .ForJob(jobKey)
+        .WithIdentity("reminder-1530-trigger")
+        .UsingJobData("Subject", "Ба дарс дер накунед!")
+        .UsingJobData("Message", "<p>Салом! Дарс соати 16:00 оғоз мешавад. Ба дарс дер накунем.</p>")
+        // second minute hour day-of-month month day-of-week
+        .WithCronSchedule("0 01 15 * * ?", x => x.InTimeZone(tajikTime)));
+
+    // Trigger 2: ҳар рӯз соати 08:00
+    q.AddTrigger(opts => opts
+        .ForJob(jobKey)
+        .WithIdentity("reminder-0800-trigger")
+        .UsingJobData("Subject", "Субҳ бахайр!")
+        .UsingJobData("Message", "<p>Субҳ бахайр! Рӯзатон хуш гузарад.</p>")
+        .WithCronSchedule("0 0 8 * * ?", x => x.InTimeZone(tajikTime)));
+});
+
+builder.Services.AddQuartzHostedService(options =>
+{
+    options.WaitForJobsToComplete = true;
+});
 
 var app = builder.Build();
 

@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "EcF0MUVMeik=",
+  "dgSpecHash": "AzPt5fTjwx0=",
   "success": true,
-  "projectFilePath": "C:\\Users\\firuz\\OneDrive\\Desktop\\Projects\\ClinicQueue\\Application\\Application.csproj",
+  "projectFilePath": "C:\\Users\\firuz\\OneDrive\\Desktop\\ClinicQueue\\Application\\Application.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\firuz\\.nuget\\packages\\microsoft.aspnetcore.authentication.jwtbearer\\10.0.15\\microsoft.aspnetcore.authentication.jwtbearer.10.0.15.nupkg.sha512",
     "C:\\Users\\firuz\\.nuget\\packages\\microsoft.aspnetcore.cryptography.internal\\10.0.15\\microsoft.aspnetcore.cryptography.internal.10.0.15.nupkg.sha512",

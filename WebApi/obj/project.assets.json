@@ -729,6 +729,28 @@
           }
         }
       },
+      "Quartz/4.9.2": {
+        "type": "package",
+        "compile": {
+          "lib/net10.0/Quartz.dll": {
+            "related": ".xml"
+          }
+        },
+        "runtime": {
+          "lib/net10.0/Quartz.dll": {
+            "related": ".xml"
+          }
+        },
+        "build": {
+          "buildTransitive/net10.0/Quartz.targets": {}
+        }
+      },
+      "Quartz.Extensions.Hosting/4.9.2": {
+        "type": "package",
+        "dependencies": {
+          "Quartz": "4.9.2"
+        }
+      },
       "Serilog/4.3.0": {
         "type": "package",
         "compile": {
@@ -3035,6 +3057,38 @@
         "postgresql.png"
       ]
     },
+    "Quartz/4.9.2": {
+      "sha512": "Rv0P5tFLHQH1TL6EVrdGUh2gWrv8A1HRPMHJaip9qBypjDqvTm7OfQ622i1FisOber/O9R81sN5dLNyKc4uKJg==",
+      "type": "package",
+      "path": "quartz/4.9.2",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "README.md",
+        "analyzers/dotnet/cs/Quartz.Analyzers.dll",
+        "buildTransitive/net10.0/Quartz.targets",
+        "lib/net10.0/Quartz.dll",
+        "lib/net10.0/Quartz.xml",
+        "lib/net11.0/Quartz.dll",
+        "lib/net11.0/Quartz.xml",
+        "quartz-logo-small.png",
+        "quartz.4.9.2.nupkg.sha512",
+        "quartz.nuspec"
+      ]
+    },
+    "Quartz.Extensions.Hosting/4.9.2": {
+      "sha512": "v1AnlTdmRNDLfWJbcnVOHuIZ+hwXzyFIzPtYMToSEq5zNvne4KnoF4RYH+atWhZ4jKQk3DxGdgUUHNP2BRqo1g==",
+      "type": "package",
+      "path": "quartz.extensions.hosting/4.9.2",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "README.md",
+        "quartz-logo-small.png",
+        "quartz.extensions.hosting.4.9.2.nupkg.sha512",
+        "quartz.extensions.hosting.nuspec"
+      ]
+    },
     "Serilog/4.3.0": {
       "sha512": "+cDryFR0GRhsGOnZSKwaDzRRl4MupvJ42FhCE4zhQRVanX0Jpg6WuCBk59OVhVDPmab1bB+nRykAnykYELA9qQ==",
       "type": "package",
@@ -3566,6 +3620,7 @@
       "MailKit >= 5.0.0",
       "Microsoft.AspNetCore.OpenApi >= 10.0.10",
       "Microsoft.EntityFrameworkCore.Design >= 10.0.*",
+      "Quartz.Extensions.Hosting >= 4.9.2",
       "Serilog.AspNetCore >= 10.0.0",
       "Serilog.Sinks.File >= 7.0.0",
       "Swashbuckle.AspNetCore >= 10.3.1"
@@ -3577,11 +3632,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\firuz\\OneDrive\\Desktop\\Projects\\ClinicQueue\\WebApi\\WebApi.csproj",
+      "projectUniqueName": "C:\\Users\\firuz\\OneDrive\\Desktop\\ClinicQueue\\WebApi\\WebApi.csproj",
       "projectName": "WebApi",
-      "projectPath": "C:\\Users\\firuz\\OneDrive\\Desktop\\Projects\\ClinicQueue\\WebApi\\WebApi.csproj",
+      "projectPath": "C:\\Users\\firuz\\OneDrive\\Desktop\\ClinicQueue\\WebApi\\WebApi.csproj",
       "packagesPath": "C:\\Users\\firuz\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\firuz\\OneDrive\\Desktop\\Projects\\ClinicQueue\\WebApi\\obj\\",
+      "outputPath": "C:\\Users\\firuz\\OneDrive\\Desktop\\ClinicQueue\\WebApi\\obj\\",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "C:\\Users\\firuz\\AppData\\Roaming\\NuGet\\NuGet.Config"
@@ -3597,14 +3652,14 @@
           "framework": "net10.0",
           "targetAlias": "net10.0",
           "projectReferences": {
-            "C:\\Users\\firuz\\OneDrive\\Desktop\\Projects\\ClinicQueue\\Application\\Application.csproj": {
-              "projectPath": "C:\\Users\\firuz\\OneDrive\\Desktop\\Projects\\ClinicQueue\\Application\\Application.csproj"
+            "C:\\Users\\firuz\\OneDrive\\Desktop\\ClinicQueue\\Application\\Application.csproj": {
+              "projectPath": "C:\\Users\\firuz\\OneDrive\\Desktop\\ClinicQueue\\Application\\Application.csproj"
             },
-            "C:\\Users\\firuz\\OneDrive\\Desktop\\Projects\\ClinicQueue\\Domain\\Domain.csproj": {
-              "projectPath": "C:\\Users\\firuz\\OneDrive\\Desktop\\Projects\\ClinicQueue\\Domain\\Domain.csproj"
+            "C:\\Users\\firuz\\OneDrive\\Desktop\\ClinicQueue\\Domain\\Domain.csproj": {
+              "projectPath": "C:\\Users\\firuz\\OneDrive\\Desktop\\ClinicQueue\\Domain\\Domain.csproj"
             },
-            "C:\\Users\\firuz\\OneDrive\\Desktop\\Projects\\ClinicQueue\\Infrastructure\\Infrastructure.csproj": {
-              "projectPath": "C:\\Users\\firuz\\OneDrive\\Desktop\\Projects\\ClinicQueue\\Infrastructure\\Infrastructure.csproj"
+            "C:\\Users\\firuz\\OneDrive\\Desktop\\ClinicQueue\\Infrastructure\\Infrastructure.csproj": {
+              "projectPath": "C:\\Users\\firuz\\OneDrive\\Desktop\\ClinicQueue\\Infrastructure\\Infrastructure.csproj"
             }
           }
         }
@@ -3639,6 +3694,10 @@
             "suppressParent": "All",
             "target": "Package",
             "version": "[10.0.*, )"
+          },
+          "Quartz.Extensions.Hosting": {
+            "target": "Package",
+            "version": "[4.9.2, )"
           },
           "Serilog.AspNetCore": {
             "target": "Package",
