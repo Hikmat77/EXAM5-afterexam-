@@ -305,3 +305,10 @@ C:\Users\firuz\OneDrive\Desktop\ClinicQueue\WebApi\obj\Debug\net10.0\refint\WebA
 C:\Users\firuz\OneDrive\Desktop\ClinicQueue\WebApi\obj\Debug\net10.0\WebApi.pdb
 C:\Users\firuz\OneDrive\Desktop\ClinicQueue\WebApi\obj\Debug\net10.0\WebApi.genruntimeconfig.cache
 C:\Users\firuz\OneDrive\Desktop\ClinicQueue\WebApi\obj\Debug\net10.0\ref\WebApi.dll
+C:\Users\firuz\OneDrive\Desktop\ClinicQueue\WebApi\bin\Debug\net10.0\Microsoft.Extensions.Caching.Abstractions.dll
+C:\Users\firuz\OneDrive\Desktop\ClinicQueue\WebApi\bin\Debug\net10.0\Microsoft.Extensions.Caching.Memory.dll
+C:\Users\firuz\OneDrive\Desktop\ClinicQueue\WebApi\bin\Debug\net10.0\Microsoft.Extensions.DependencyInjection.Abstractions.dll
+C:\Users\firuz\OneDrive\Desktop\ClinicQueue\WebApi\bin\Debug\net10.0\Microsoft.Extensions.Logging.Abstractions.dll
+C:\Users\firuz\OneDrive\Desktop\ClinicQueue\WebApi\bin\Debug\net10.0\Microsoft.Extensions.Options.dll
+C:\Users\firuz\OneDrive\Desktop\ClinicQueue\WebApi\bin\Debug\net10.0\Microsoft.Extensions.Primitives.dll
+C:\Users\firuz\OneDrive\Desktop\ClinicQueue\WebApi\bin\Debug\net10.0\System.Diagnostics.DiagnosticSource.dll

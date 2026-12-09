@@ -36,7 +36,7 @@ builder.Services.AddScoped<IRoomRepository, RoomRepository>();
 builder.Services.AddScoped<IRoomService, RoomService>();
 builder.Services.AddScoped<TokenService>();
 builder.Services.AddScoped<IEmailSender, SmtpEmailSender>();
-
+builder.Services.AddMemoryCache();
 builder.Services.AddIdentity<AppUser, IdentityRole>(options =>
     {
         options.User.RequireUniqueEmail = true;
@@ -95,9 +95,9 @@ builder.Services.AddQuartz(q =>
         .ForJob(jobKey)
         .WithIdentity("reminder-1530-trigger")
         .UsingJobData("Subject", "Ба дарс дер накунед!")
-        .UsingJobData("Message", "<p>Салом! Дарс соати 16:00 оғоз мешавад. Ба дарс дер накунем.</p>")
+        .UsingJobData("Message", "<p>Салом! Дарс соати 16:15 оғоз мешавад. Ба дарс дер накунем.</p>")
         // second minute hour day-of-month month day-of-week
-        .WithCronSchedule("0 01 15 * * ?", x => x.InTimeZone(tajikTime)));
+        .WithCronSchedule("0 09 16 * * ?", x => x.InTimeZone(tajikTime)));
 
     // Trigger 2: ҳар рӯз соати 08:00
     q.AddTrigger(opts => opts
