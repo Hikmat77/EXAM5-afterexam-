@@ -2,13 +2,16 @@ using System.Net;
 using Application.DTOs.auth;
 using Application.Interfaces;
 using Application.Responces;
+using Asp.Versioning;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
-namespace WebAPI.Controllers;
+namespace WebAPI.Controllers.V1;
 
+[Authorize]
 [ApiController]
-[Route("api/[controller]")]
+[ApiVersion("1.0")]
+[Route("api/v{version:apiVersion}/email")]
 public class EmailController(
     IEmailSender emailSender,
     ILogger<EmailController> logger) : ControllerBase

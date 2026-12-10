@@ -1,14 +1,18 @@
+
 using Application.DTOs;
 using Application.Interfaces;
 using Application.Responces;
 using Domain.Filters;
 using Microsoft.AspNetCore.Mvc;
+using Asp.Versioning;
 using Microsoft.AspNetCore.Authorization;
-namespace WebAPI.Controllers;
+
+namespace WebAPI.Controllers.V2;
 
 [Authorize]
 [ApiController]
-[Route("doctors")]
+[ApiVersion("2.0")]
+[Route("api/v{version:apiVersion}/doctors")]
 public class DoctorController(
     IDoctorService doctorService,
     ILogger<DoctorController> logger) : ControllerBase
@@ -24,17 +28,20 @@ public class DoctorController(
     }
 
     [HttpPut("{id:int}")]
-    public async Task<ApiResponse<bool>> UpdateDoctor(int id, UpdateDoctorDto dto)
+    public async Task<ApiResponse<bool>> UpdateDoctor(
+        int id, UpdateDoctorDto dto)
     {
         _logger.LogInformation("PUT doctors/{id} {date}", id, DateTime.Now);
         return await service.UpdateDoctorAsync(id, dto);
     }
-    
+
     [Authorize(Roles = "Admin")]
     [HttpPatch("{id:int}/deactivate")]
     public async Task<ApiResponse<bool>> DeactivateDoctor(int id)
     {
-        _logger.LogInformation("PATCH doctors/{id}/deactivate {date}", id, DateTime.Now);
+        _logger.LogInformation(
+            "PATCH doctors/{id}/deactivate {date}", id, DateTime.Now);
+
         return await service.DeactivateDoctorAsync(id);
     }
 
@@ -46,7 +53,8 @@ public class DoctorController(
     }
 
     [HttpGet]
-    public async Task<PagedResponse<DoctorDto>> GetDoctors([FromQuery] DoctorFilter filter)
+    public async Task<PagedResponse<DoctorDto>> GetDoctors(
+        [FromQuery] DoctorFilter filter)
     {
         _logger.LogInformation("GET doctors {date}", DateTime.Now);
         return await service.GetDoctorsAsync(filter);

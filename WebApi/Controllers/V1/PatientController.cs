@@ -3,13 +3,16 @@ using Application.Interfaces;
 using Application.Responces;
 using Domain.Filters;
 using Microsoft.AspNetCore.Mvc;
-using Microsoft.AspNetCore.Authorization; 
+using Microsoft.AspNetCore.Authorization;
+using Asp.Versioning;
 
-namespace WebAPI.Controllers;
 
-[Authorize]                                
+namespace WebAPI.Controllers.V1;
+
+[Authorize]
 [ApiController]
-[Route("patient")]
+[ApiVersion("1.0")]
+[Route("api/v{version:apiVersion}/email")]
 public class PatientController(
     IPatientService patientService,
     ILogger<PatientController> logger) : ControllerBase

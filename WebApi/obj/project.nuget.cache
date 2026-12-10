@@ -1,9 +1,13 @@
 {
   "version": 2,
-  "dgSpecHash": "kvpV7zG5ZuI=",
+  "dgSpecHash": "Bsb2ku/v4/M=",
   "success": true,
   "projectFilePath": "C:\\Users\\firuz\\OneDrive\\Desktop\\ClinicQueue\\WebApi\\WebApi.csproj",
   "expectedPackageFiles": [
+    "C:\\Users\\firuz\\.nuget\\packages\\asp.versioning.abstractions\\10.2.1\\asp.versioning.abstractions.10.2.1.nupkg.sha512",
+    "C:\\Users\\firuz\\.nuget\\packages\\asp.versioning.http\\10.2.1\\asp.versioning.http.10.2.1.nupkg.sha512",
+    "C:\\Users\\firuz\\.nuget\\packages\\asp.versioning.mvc\\10.2.1\\asp.versioning.mvc.10.2.1.nupkg.sha512",
+    "C:\\Users\\firuz\\.nuget\\packages\\asp.versioning.mvc.apiexplorer\\10.2.1\\asp.versioning.mvc.apiexplorer.10.2.1.nupkg.sha512",
     "C:\\Users\\firuz\\.nuget\\packages\\humanizer.core\\2.14.1\\humanizer.core.2.14.1.nupkg.sha512",
     "C:\\Users\\firuz\\.nuget\\packages\\mailkit\\5.0.0\\mailkit.5.0.0.nupkg.sha512",
     "C:\\Users\\firuz\\.nuget\\packages\\microsoft.aspnetcore.authentication.jwtbearer\\10.0.16\\microsoft.aspnetcore.authentication.jwtbearer.10.0.16.nupkg.sha512",
@@ -68,5 +72,18 @@
     "C:\\Users\\firuz\\.nuget\\packages\\system.diagnostics.diagnosticsource\\11.0.1\\system.diagnostics.diagnosticsource.11.0.1.nupkg.sha512",
     "C:\\Users\\firuz\\.nuget\\packages\\system.identitymodel.tokens.jwt\\8.19.2\\system.identitymodel.tokens.jwt.8.19.2.nupkg.sha512"
   ],
-  "logs": []
+  "logs": [
+    {
+      "code": "NU1903",
+      "level": "Warning",
+      "message": "У пакета \"Microsoft.Bcl.Cryptography\" 10.0.2 есть известная уязвимость https://github.com/advisories/GHSA-jhxf-6qff-p2jg (уровень серьезности: высокий)",
+      "projectPath": "C:\\Users\\firuz\\OneDrive\\Desktop\\ClinicQueue\\WebApi\\WebApi.csproj",
+      "warningLevel": 1,
+      "filePath": "C:\\Users\\firuz\\OneDrive\\Desktop\\ClinicQueue\\WebApi\\WebApi.csproj",
+      "libraryId": "Microsoft.Bcl.Cryptography",
+      "targetGraphs": [
+        "net10.0"
+      ]
+    }
+  ]
 }

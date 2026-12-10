@@ -1,15 +1,17 @@
 using Application.DTOs;
 using Application.Interfaces;
 using Application.Responces;
+using Asp.Versioning;
 using Domain.Filters;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
-namespace WebAPI.Controllers;
+namespace WebAPI.Controllers.V2;
 
-[Authorize]                                 
+[Authorize]
 [ApiController]
-[Route("room")]
+[ApiVersion("2.0")]
+[Route("api/v{version:apiVersion}/room")]
 public class RoomController(
     IRoomService roomService,
     ILogger<RoomController> logger) : ControllerBase
